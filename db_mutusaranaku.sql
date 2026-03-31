@@ -17,6 +17,7 @@ CREATE TABLE `users` (
   `id` INT NOT NULL AUTO_INCREMENT,
   `nis` VARCHAR(50) NOT NULL,
   `nama_lengkap` VARCHAR(255) NOT NULL,
+  `kelas` VARCHAR(50) DEFAULT NULL,
   `password` VARCHAR(255) NOT NULL,
   `role` ENUM('admin','siswa') NOT NULL,
   `created_at` TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
@@ -89,11 +90,11 @@ CREATE TABLE `progres` (
 -- admin  : admin123
 -- siswa  : siswa123
 
-INSERT INTO `users` (`nis`, `nama_lengkap`, `password`, `role`) VALUES
-('admin123', 'Administrator Sekolah', '$2y$10$92IXUNpkjO0rOQ5byMi.Ye4oKoEa3Ro9llC/.og/at2.uheWG/igi', 'admin'),
-('2023001', 'Ahmad Fadillah', '$2y$10$v/x9d2T2Kz5jX5n5n5n5nO8O8O8O8O8O8O8O8O8O8O8O8O8O8O8', 'siswa'),
-('2023002', 'Siti Nurhaliza', '$2y$10$v/x9d2T2Kz5jX5n5n5n5nO8O8O8O8O8O8O8O8O8O8O8O8O8O8O8', 'siswa'),
-('2023003', 'Budi Santoso', '$2y$10$v/x9d2T2Kz5jX5n5n5n5nO8O8O8O8O8O8O8O8O8O8O8O8O8O8O8', 'siswa');
+INSERT INTO `users` (`nis`, `nama_lengkap`, `kelas`, `password`, `role`) VALUES
+('admin123', 'Administrator Sekolah', NULL, '$2y$10$92IXUNpkjO0rOQ5byMi.Ye4oKoEa3Ro9llC/.og/at2.uheWG/igi', 'admin'),
+('2023001', 'Ahmad Fadillah', 'X IPA 1', '$2y$10$v/x9d2T2Kz5jX5n5n5n5nO8O8O8O8O8O8O8O8O8O8O8O8O8O8O8', 'siswa'),
+('2023002', 'Siti Nurhaliza', 'X IPS 2', '$2y$10$v/x9d2T2Kz5jX5n5n5n5nO8O8O8O8O8O8O8O8O8O8O8O8O8O8O8', 'siswa'),
+('2023003', 'Budi Santoso', 'XI IPA 1', '$2y$10$v/x9d2T2Kz5jX5n5n5n5nO8O8O8O8O8O8O8O8O8O8O8O8O8O8O8', 'siswa');
 
 -- KATEGORI
 INSERT INTO `kategori` (`nama_kategori`) VALUES

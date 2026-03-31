@@ -15,7 +15,7 @@ if (isset($_GET['id'])) {
     // Ambil data aspirasi
     $sql_aspirasi = "
         SELECT a.id, a.judul, a.isi_aspirasi, a.tanggal_submit,
-               u.nis, u.nama_lengkap,
+               u.nis, u.nama_lengkap, u.kelas,
                k.nama_kategori
         FROM aspirasi a
         JOIN users u ON a.id_user = u.id
@@ -61,13 +61,14 @@ if ($_SERVER["REQUEST_METHOD"] == "POST" && isset($_POST['id_aspirasi'])) {
     <meta charset="UTF-8">
     <title>Detail Aspirasi - Mutu Saranaku</title>
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
-    <style> /* Salin style dari dashboard untuk konsistensi */ 
-        :root { --bg-color: #f4f7f6; --primary-color: #1a2b47; }
-        body { font-family: 'Poppins', sans-serif; background-color: var(--bg-color); }
-        .navbar-custom { background-color: var(--primary-color); padding: 1rem 2rem; }
-        .navbar-brand { font-weight: 600; font-size: 1.5rem; color: white !important; }
-        .main-content { padding: 2rem; }
-        .detail-container { background: white; border-radius: 10px; padding: 2rem; box-shadow: 0 4px 8px rgba(0,0,0,0.1); }
+    <style>
+        :root { --bg-color: #f7fbff; --primary-color: #0d6efd; --card-shadow: 0 6px 18px rgba(13,110,253,0.14); --text-color: #1e314f; }
+        body { font-family: 'Poppins', sans-serif; background-color: var(--bg-color); color: var(--text-color); }
+        .navbar-custom { background-color: #ffffff; border-bottom: 1px solid #dbe4f6; padding: 0.9rem 1.5rem; }
+        .navbar-brand { font-weight: 700; font-size: 1.5rem; color: var(--primary-color) !important; }
+        .main-content { padding: 1.8rem; }
+        .detail-container { background: white; border-radius: 10px; padding: 1.6rem; box-shadow: var(--card-shadow); }
+        .form-label { font-weight: 600; }
     </style>
 </head>
 <body>
@@ -95,8 +96,9 @@ if ($_SERVER["REQUEST_METHOD"] == "POST" && isset($_POST['id_aspirasi'])) {
                 <h2>Detail Aspirasi</h2>
                 <hr>
                 <div class="row mb-3">
-                    <div class="col-md-6"><strong>NIS:</strong> <?php echo htmlspecialchars($aspirasi['nis']); ?></div>
-                    <div class="col-md-6"><strong>Nama:</strong> <?php echo htmlspecialchars($aspirasi['nama_lengkap']); ?></div>
+                    <div class="col-md-4"><strong>NIS:</strong> <?php echo htmlspecialchars($aspirasi['nis']); ?></div>
+                    <div class="col-md-4"><strong>Nama:</strong> <?php echo htmlspecialchars($aspirasi['nama_lengkap']); ?></div>
+                    <div class="col-md-4"><strong>Kelas:</strong> <?php echo htmlspecialchars($aspirasi['kelas'] ?? '-'); ?></div>
                 </div>
                 <div class="row mb-3">
                     <div class="col-md-6"><strong>Tanggal Submit:</strong> <?php echo date('d-m-Y H:i', strtotime($aspirasi['tanggal_submit'])); ?></div>

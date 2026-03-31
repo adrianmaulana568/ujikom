@@ -19,15 +19,15 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
 
     // Lindungi dari SQL Injection
     $nis = $conn->real_escape_string($nis);
-    $password = $conn->real_escape_string($password);
+    // Password tidak perlu di-escape karena digunakan untuk verifikasi hash
 
     $sql = "SELECT * FROM users WHERE nis = '$nis'";
     $result = $conn->query($sql);
 
     if ($result->num_rows > 0) {
         $user = $result->fetch_assoc();
-        // Verifikasi password (asumsi password sudah di-hash, jika tidak, hapus password_verify)
-        if (password_verify($password, $user['password'])) {
+        // Verifikasi password (gunakan == untuk plain text, atau password_verify untuk hash)
+        if ($password == $user['password'] || password_verify($password, $user['password'])) {
             $_SESSION['user_id'] = $user['id'];
             $_SESSION['nis'] = $user['nis'];
             $_SESSION['nama_lengkap'] = $user['nama_lengkap'];
@@ -57,10 +57,12 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
     <title>Login - Mutu Saranaku</title>
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
     <style>
-        body { background-color: #f8f9fa; }
-        .login-container { max-width: 400px; margin: 100px auto; }
-        .card { border-radius: 15px; box-shadow: 0 4px 15px rgba(0,0,0,0.1); }
-        .card-header { background-color: #1a2b47; color: white; border-radius: 15px 15px 0 0 !important; }
+        :root { --bg-color: #f7fbff; --primary-color: #0d6efd; --card-shadow: 0 6px 18px rgba(13,110,253,0.14); --text-color: #1e314f; }
+        body { background-color: var(--bg-color); color: var(--text-color); }
+        .login-container { max-width: 420px; margin: 90px auto; }
+        .card { border-radius: 15px; box-shadow: var(--card-shadow); border: none; }
+        .card-header { background-color: white; color: var(--primary-color); border-radius: 15px 15px 0 0 !important; border-bottom: 1px solid #dbe4f6; }
+        .btn-primary { background-color: var(--primary-color); border-color: var(--primary-color); }
     </style>
 </head>
 <body>

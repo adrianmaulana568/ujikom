@@ -49,19 +49,28 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
     <meta charset="UTF-8">
     <title>Buat Aspirasi - Mutu Saranaku</title>
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
-    <style> body { background-color: #f8f9fa; } .form-container { max-width: 800px; margin: 50px auto; } .card { border-radius: 10px; box-shadow: 0 4px 8px rgba(0,0,0,0.1); } </style>
+    <style>
+        :root { --bg-color: #f7fbff; --primary-color: #0d6efd; --card-shadow: 0 6px 18px rgba(13,110,253,0.14); --text-color: #1e314f; }
+        body { background-color: var(--bg-color); color: var(--text-color); }
+        .form-container { max-width: 900px; margin: 40px auto; }
+        .card { border-radius: 10px; box-shadow: var(--card-shadow); }
+        .card-header { background-color: white; border-bottom: 1px solid #dbe4f6; color: var(--primary-color); }
+        .navbar-custom { background-color: #ffffff; border-bottom: 1px solid #dbe4f6; }
+        .navbar-brand { color: var(--primary-color) !important; font-weight: 700; }
+        .btn-primary { background-color: var(--primary-color); border-color: var(--primary-color); }
+    </style>
 </head>
 <body>
-    <nav class="navbar navbar-expand-lg navbar-dark bg-dark">
+    <nav class="navbar navbar-expand-lg navbar-custom">
         <div class="container-fluid">
             <a class="navbar-brand" href="dashboard.php">Mutu Saranaku</a>
             <div class="collapse navbar-collapse">
-                <ul class="navbar-nav ms-auto">
-                    <li class="nav-item"><a class="nav-link" href="dashboard.php">Dashboard</a></li>
-                    <li class="nav-item"><a class="nav-link active" href="buat_aspirasi.php">Buat Aspirasi</a></li>
-                    <li class="nav-item"><a class="nav-link" href="aspirasi_saya.php">Aspirasi Saya</a></li>
+                <ul class="navbar-nav ms-auto align-items-center">
+                    <li class="nav-item"><a class="nav-link text-primary" href="dashboard.php">Dashboard</a></li>
+                    <li class="nav-item"><a class="nav-link text-primary" href="buat_aspirasi.php">Buat Aspirasi</a></li>
+                    <li class="nav-item"><a class="nav-link text-primary" href="aspirasi_saya.php">Aspirasi Saya</a></li>
                     <li class="nav-item"><span class="navbar-text me-3">Halo, <?php echo $_SESSION['nama_lengkap']; ?></span></li>
-                    <li class="nav-item"><a class="nav-link" href="../logout.php">Logout</a></li>
+                    <li class="nav-item"><a class="btn btn-primary btn-sm" href="../logout.php">Logout</a></li>
                 </ul>
             </div>
         </div>
